@@ -1,0 +1,16 @@
+{
+  "name": "splitnest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SplitNest — a MERN app for splitting shared expenses and settling up in the fewest payments",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "test": "npm test --prefix server && npm test --prefix client",
+    "build": "npm run build --prefix client",
+    "seed": "npm run seed --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
