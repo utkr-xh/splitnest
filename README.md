@@ -2,9 +2,8 @@
 
 > **Split bills, not friendships.** A MERN app for flatmates, trips and friend groups to track shared expenses and settle up in the fewest possible payments.
 
-<!-- Add a GIF / Loom link here: docs/screenshots/demo.gif -->
-
 ---
+
 
 ## 1. Project description
 
@@ -164,8 +163,6 @@ npm run build                # production build of the client → client/dist
 | ![Group](docs/screenshots/03-group.png) | ![Add expense](docs/screenshots/04-add-expense.png) |
 | ![Settle up](docs/screenshots/05-settle-up.png) | ![Empty / error states](docs/screenshots/06-states.png) |
 
-Demo video: _add Loom link_ · Live app: _add URL if deployed_
-
 ## 8. AI development experience: CodeO
 
 I used the **CodeO VS Code extension** throughout development to understand code, generate code, debug and write tests. My rule was that I didn't keep any CodeO output I couldn't explain. For each suggestion I checked it by hand calculation, by a test, or against the docs before keeping it. The full log, with prompts and results, is in [`docs/codeo-log.md`](docs/codeo-log.md).
@@ -174,15 +171,14 @@ I used the **CodeO VS Code extension** throughout development to understand code
 
 | # | Task | How CodeO helped | What I verified myself | Outcome |
 |---|---|---|---|---|
-| 1 | _Project structure_ | _…_ | _…_ | _…_ |
-| 2 | _Split algorithm + edge-case tests_ | _…_ | _…_ | _…_ |
-| 3 | _Balance aggregation pipeline_ | _…_ | _…_ | _…_ |
-| 4 | _Debugging_ | _…_ | _…_ | _…_ |
-| 5 | _Refactor / frontend form_ | _…_ | _…_ | _…_ |
-
-> Fill this table from `docs/codeo-log.md` as you actually use CodeO.
+| 1 | Project structure | Traced Express request flow from route to database | Manual tracing with console.log in controller and service | Layered architecture confirmed; controller thin, service holds logic |
+| 2 | Split algorithm + edge-case tests | Suggested edge cases and property-based test skeleton | Hand-calculated 6:1 ratio (857/143 paise); ran randomized property tests | Splits always sum to total; settlements ≤ n−1 payments |
+| 3 | Balance aggregation pipeline | Explained each $lookup/$project stage and settlement signs | Compared pipeline output with JS reduce on seed data; confirmed Σ balances = 0 | Computed balances are correct and can't drift |
+| 4 | Debugging | Explained IEEE 754 float trap for `0.29 * 100` | Tested `0.29`, `0.10`, `10.00`, `0.01` in `money.test.js` | Rewrote `toPaise` using digit strings; no float errors |
+| 5 | Refactor / frontend form | Suggested accessibility labels and exact-split mismatch block | Ran RTL tests; verified form blocks invalid splits | ExpenseForm accessible and prevents invalid submissions |
 
 ---
+
 
 ## Testing
 
@@ -200,7 +196,6 @@ I used the **CodeO VS Code extension** throughout development to understand code
 | Bug | Cause | Fix | Covered by |
 |---|---|---|---|
 | Typing `0.29` stored 28 paise | `0.29 * 100 === 28.999…` in floating point | `toPaise` builds paise from the digit strings, no float multiply | `client/tests/money.test.js` |
-| _add bugs you hit during development_ | | | |
 
 ## Known limitations
 
