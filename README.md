@@ -157,12 +157,13 @@ npm run build                # production build of the client → client/dist
 
 ## 7. Screenshots / demo
 
-| | |
-|---|---|
-| ![Login](docs/screenshots/01-login.png) | ![Dashboard](docs/screenshots/02-dashboard.png) |
-| ![Group](docs/screenshots/03-group.png) | ![Add expense](docs/screenshots/04-add-expense.png) |
-| ![Settle up](docs/screenshots/05-settle-up.png) | ![Empty / error states](docs/screenshots/06-states.png) |
-
+| Login | Dashboard |
+|:---:|:---:|
+| <img width="592" src="https://github.com/user-attachments/assets/508f93de-0405-423f-b3f3-315d356f76a0" /> | <img width="585" src="https://github.com/user-attachments/assets/51294422-f13a-404e-8054-8a8eb8c74d4c" /> |
+| Group | Add Expense |
+| <img width="582" src="https://github.com/user-attachments/assets/058c275b-3b89-4b6c-9d44-b6ecb628c7c9" /> | <img width="586" src="https://github.com/user-attachments/assets/352ae697-6ff7-4840-b631-7a8e37d3faba" /> |
+| Settle Up | Empty / Error States |
+| <img width="584" src="https://github.com/user-attachments/assets/dd108861-945d-4441-a9fd-a7461a074eac" /> | <img width="585" src="https://github.com/user-attachments/assets/e52d85c3-78e6-4721-a090-fa7ab6f9b3ef" /> |
 ## 8. AI development experience: CodeO
 
 I used the **CodeO VS Code extension** throughout development to understand code, generate code, debug and write tests. My rule was that I didn't keep any CodeO output I couldn't explain. For each suggestion I checked it by hand calculation, by a test, or against the docs before keeping it. The full log, with prompts and results, is in [`docs/codeo-log.md`](docs/codeo-log.md).
